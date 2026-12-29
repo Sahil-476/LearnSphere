@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="text-secondary">
+            Continue your learning journey with LearnSphere.
+        </p>
+
+        <form action="/login" method="post">
+
+            <div class="mb-3 text-start">
+
+                <label class="form-label" for="username">
+                    Username
+                </label>
+
+                <input
+                    autocomplete="username"
+                    autofocus
+                    class="form-control"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    type="text"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-4 text-start">
+
+                <label class="form-label" for="password">
+                    Password
+                </label>
+
+                <input
+                    autocomplete="current-password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    type="password"
+                    required
+                >
+
+            </div>
+
+
+            <button class="btn btn-primary w-100" type="submit">
+                Log In
+            </button>
+
+        </form>
+
+
+        <p class="mt-4 mb-0">
+            Don't have an account?
+            <a href="/register">Create an account</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ "Edit Note" if note else "Create Note" }}
+{% endblock %}
+
+{% block main %}
+
+<div class="note-editor">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+        <div>
+            <p class="text-primary fw-semibold mb-1">
+                YOUR KNOWLEDGE SPACE
+            </p>
+
+            <h1 class="fw-bold mb-1">
+                {{ "Edit Note" if note else "Create a New Note" }}
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Write down important concepts and learning materials.
+            </p>
+        </div>
+
+        <a href="{{ url_for('notes') }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i>
+            My Notes
+        </a>
+
+    </div>
+
+
+    <div class="note-form-card">
+
+        {% if note %}
+
+            <form
+                action="{{ url_for('edit_note', note_id=note.id) }}"
+                method="post"
+            >
+
+        {% else %}
+
+            <form
+                action="{{ url_for('add_note') }}"
+                method="post"
+            >
+
+        {% endif %}
+
+
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold" for="title">
+                    Note Title
+                </label>
+
+                <input
+                    class="form-control"
+                    id="title"
+                    name="title"
+                    type="text"
+                    maxlength="150"
+                    placeholder="Enter your note title"
+                    value="{{ note.title if note else '' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold" for="subject_id">
+                    Subject
+                </label>
+
+                <select
+                    class="form-select"
+                    id="subject_id"
+                    name="subject_id"
+                >
+
+                    <option value="">No Subject</option>
+
+                    {% for subject in subjects %}
+
+                        <option
+                            value="{{ subject.id }}"
+                            {% if note and note.subject_id == subject.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ subject.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold" for="content">
+                    Note Content
+                </label>
+
+                <textarea
+                    class="form-control note-content-input"
+                    id="content"
+                    name="content"
+                    rows="14"
+                    placeholder="Start writing your study notes here..."
+                    required
+                >{{ note.content if note else '' }}</textarea>
+
+            </div>
+
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button class="btn btn-primary" type="submit">
+
+                    {% if note %}
+
+                        <i class="bi bi-save"></i>
+                        Save Changes
+
+                    {% else %}
+
+                        <i class="bi bi-plus-circle"></i>
+                        Create Note
+
+                    {% endif %}
+
+                </button>
+
+
+                <a
+                    href="{{ url_for('notes') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

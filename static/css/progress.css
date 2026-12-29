@@ -1,0 +1,126 @@
+/* Study sessions and learning progress */
+.progress-stat-card,
+.content-panel {
+    background: #fff;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 5px 22px rgba(20, 30, 60, .055);
+}
+.progress-stat-card {
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+.progress-stat-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #526dfe;
+    background: #eef0ff;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+}
+.progress-stat-label { color: #7b8495; font-size: .88rem; }
+.progress-stat-card strong { color: #17213a; font-size: 1.65rem; line-height: 1.2; }
+.progress-stat-card small { font-size: .78rem; }
+.form-page-wrap { max-width: 760px; margin: 0 auto; }
+.study-form-panel { padding: 30px; }
+.study-form-panel .form-control,
+.study-form-panel .form-select { padding: 11px 13px; border-radius: 9px; }
+.study-session-table { min-width: 760px; }
+.study-session-table form { display: inline; }
+.study-note-cell { max-width: 220px; }
+.subject-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #5264d8;
+    background: #eef0ff;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+.empty-state > i { color: #526dfe; font-size: 2.2rem; }
+.weekly-chart {
+    min-height: 245px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+    padding-top: 12px;
+}
+.weekly-chart-column {
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 0;
+}
+.weekly-chart-value { color: #687286; font-size: .72rem; white-space: nowrap; }
+.weekly-chart-track {
+    width: min(100%, 42px);
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #f0f2fa;
+    border-radius: 9px;
+}
+.weekly-chart-bar {
+    width: 100%;
+    min-height: 0;
+    background: linear-gradient(180deg, #7185ff, #526dfe);
+    border-radius: 9px;
+    transition: height .25s ease;
+}
+.weekly-chart-day { color: #384258; font-size: .82rem; font-weight: 700; }
+.weekly-chart-date { color: #8b93a3; font-size: .68rem; white-space: nowrap; }
+.weekly-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #edf0f5;
+}
+.weekly-comparison > div { display: flex; flex-direction: column; gap: 4px; }
+.subject-progress-list { display: flex; flex-direction: column; gap: 20px; }
+.subject-progress-track {
+    height: 8px;
+    overflow: hidden;
+    background: #eef0f6;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+.subject-progress-fill {
+    height: 100%;
+    background: #526dfe;
+    border-radius: 999px;
+}
+.progress-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #edf0f6;
+    border-radius: 14px;
+}
+.progress-overview > div { display: flex; flex-direction: column; gap: 3px; }
+.progress-overview-label { color: #7b8495; font-size: .82rem; }
+.progress-overview strong { color: #17213a; font-size: 1.15rem; }
+.progress-overview .btn { margin-left: auto; }
+@media (max-width: 576px) {
+    .study-form-panel { padding: 21px; }
+    .progress-stat-card { min-height: 140px; }
+    .weekly-chart { gap: 5px; }
+    .weekly-chart-track { width: 28px; }
+    .weekly-chart-date { font-size: .6rem; }
+    .progress-overview .btn { width: 100%; margin-left: 0; }
+}

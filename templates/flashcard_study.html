@@ -1,0 +1,165 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Study Flashcards
+{% endblock %}
+
+{% block main %}
+
+<div class="flashcard-study-container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+        <div>
+            <p class="text-primary fw-semibold mb-1">
+                STUDY MODE
+            </p>
+
+            <h1 class="fw-bold mb-1">
+                Flashcard Review
+            </h1>
+
+            <p class="text-secondary mb-0">
+                {{ flashcard.subject_name or "Uncategorized" }}
+            </p>
+        </div>
+
+        <a href="{{ url_for('flashcards') }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Flashcards
+        </a>
+
+    </div>
+
+
+    <!-- Progress -->
+
+    <div class="study-progress mb-4">
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Card {{ position }} of {{ total }}</span>
+
+            <span>Revision</span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                role="progressbar"
+                style="width: {{ (position / total * 100) | round }}%;"
+                aria-valuenow="{{ position }}"
+                aria-valuemin="0"
+                aria-valuemax="{{ total }}"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Flashcard -->
+
+    <div class="study-card">
+
+        <div class="study-card-label">
+            QUESTION
+        </div>
+
+        <div class="study-card-content">
+
+            {{ flashcard.front }}
+
+        </div>
+
+
+        <hr>
+
+
+        <button
+            type="button"
+            id="reveal-button"
+            class="btn btn-outline-primary"
+        >
+            <i class="bi bi-eye"></i>
+            Reveal Answer
+        </button>
+
+
+        <!-- Hidden Answer -->
+
+        <div id="answer-panel" hidden>
+
+            <div class="study-card-label mt-4">
+                ANSWER
+            </div>
+
+            <div class="study-answer">
+
+                {{ flashcard.back }}
+
+            </div>
+
+            <p class="text-secondary small mt-3">
+                How well did you remember this concept?
+            </p>
+
+
+            <!-- Record Review -->
+
+            <div id="review-actions" class="review-actions">
+
+                <form
+                    action="{{ url_for('review_flashcard', flashcard_id=flashcard.id) }}"
+                    method="post"
+                >
+                    <input type="hidden" name="rating" value="known">
+
+                    <button class="btn btn-success" type="submit">
+                        <i class="bi bi-check-circle"></i>
+                        I Knew It
+                    </button>
+
+                </form>
+
+
+                <form
+                    action="{{ url_for('review_flashcard', flashcard_id=flashcard.id) }}"
+                    method="post"
+                >
+                    <input type="hidden" name="rating" value="again">
+
+                    <button class="btn btn-warning" type="submit">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Need Practice
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Review Statistics -->
+
+    <div class="text-center mt-4 text-secondary">
+
+        <i class="bi bi-info-circle"></i>
+
+        Choose "I Knew It" if you recalled the answer correctly.
+        Otherwise, choose "Need Practice".
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/flashcards.js') }}"></script>
+{% endblock %}

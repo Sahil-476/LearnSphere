@@ -1,0 +1,378 @@
+/* General page styling */
+
+body {
+    background-color: #f5f7fc;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* Navigation */
+
+.custom-navbar {
+    background-color: #111a32;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.brand-dot {
+    color: #758cff;
+}
+
+.nav-link {
+    margin-left: 12px;
+    font-weight: 500;
+}
+
+.logout-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.logout-button:hover {
+    color: white;
+}
+
+
+/* Authentication pages */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(20, 30, 60, 0.08);
+}
+
+.auth-icon {
+    font-size: 2.8rem;
+    color: #526dfe;
+    margin-bottom: 15px;
+}
+
+.auth-card h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.auth-card .form-control {
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.auth-card .btn {
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+
+/* Dashboard */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #e9edff, #f7f8ff);
+    padding: 35px;
+    border-radius: 16px;
+}
+
+.dashboard-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 750;
+}
+
+.dashboard-icon {
+    font-size: 4rem;
+    color: #526dfe;
+}
+
+
+.feature-card {
+    background-color: white;
+    padding: 25px 20px;
+    height: 100%;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px rgba(20, 30, 60, 0.10);
+}
+
+.feature-card > i {
+    font-size: 2rem;
+    color: #526dfe;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.feature-card h5 {
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #6b7280;
+    min-height: 48px;
+}
+
+.coming-soon {
+    display: inline-block;
+    background-color: #eef0ff;
+    color: #526dfe;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+
+.welcome-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+}
+
+.welcome-card h3 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e7eaf0;
+    margin-top: 40px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 576px) {
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .dashboard-header {
+        padding: 25px 20px;
+    }
+
+    .dashboard-icon {
+        font-size: 2.5rem;
+    }
+
+}
+
+
+/* Subject Management */
+
+.subject-form-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+}
+
+.subject-form-card .form-control {
+    padding: 11px;
+    border-radius: 9px;
+}
+
+.subject-card {
+    height: 100%;
+    padding: 22px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(20, 30, 60, 0.10);
+}
+
+.subject-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #eef0ff;
+    color: #526dfe;
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.subject-description {
+    min-height: 45px;
+    overflow-wrap: anywhere;
+}
+
+.subject-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.empty-state {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 55px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+}
+
+.empty-state > i {
+    font-size: 3rem;
+    color: #526dfe;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.feature-link:hover {
+    color: inherit;
+}
+
+.feature-link .feature-card {
+    cursor: pointer;
+}
+
+
+/* Notes Management */
+
+.note-editor {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.note-form-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+}
+
+.note-form-card .form-control,
+.note-form-card .form-select {
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.note-content-input {
+    resize: vertical;
+    line-height: 1.7;
+    min-height: 250px;
+}
+
+.notes-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+}
+
+.notes-summary div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.notes-summary div i {
+    font-size: 1.5rem;
+    color: #526dfe;
+}
+
+.notes-summary strong {
+    font-size: 1.5rem;
+    color: #526dfe;
+}
+
+.note-card {
+    height: 100%;
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(20, 30, 60, 0.10);
+}
+
+.note-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eef0ff;
+    color: #526dfe;
+    font-size: 1.4rem;
+    border-radius: 12px;
+}
+
+.note-preview {
+    color: #6b7280;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    flex-grow: 1;
+    min-height: 75px;
+}
+
+.note-date {
+    color: #8991a1;
+    font-size: 0.78rem;
+    margin-bottom: 15px;
+}
+
+.note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}

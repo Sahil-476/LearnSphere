@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    My Quizzes
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <p class="text-primary fw-semibold mb-1">TEST YOUR KNOWLEDGE</p>
+        <h1 class="fw-bold mb-1">My Quizzes</h1>
+        <p class="text-secondary mb-0">Create quizzes, practise and review your results.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('quiz_history') }}" class="btn btn-outline-primary">
+            <i class="bi bi-clock-history"></i> Quiz History
+        </a>
+        <a href="{{ url_for('create_quiz') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create Quiz
+        </a>
+    </div>
+</div>
+
+<div class="quiz-summary mb-4">
+    <div><i class="bi bi-clipboard-check"></i><span>Total Quizzes</span></div>
+    <strong>{{ quizzes | length }}</strong>
+</div>
+
+{% if quizzes %}
+    <div class="row g-4">
+        {% for quiz in quizzes %}
+            <div class="col-md-6 col-xl-4">
+                <div class="quiz-card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div class="quiz-icon"><i class="bi bi-patch-question"></i></div>
+                        <span class="badge text-bg-light">{{ quiz.subject_name or "General" }}</span>
+                    </div>
+                    <h5 class="fw-bold mt-3">{{ quiz.title }}</h5>
+                    <p class="text-secondary small quiz-description">{{ quiz.description or "No description added." }}</p>
+
+                    <div class="quiz-card-stats">
+                        <div><strong>{{ quiz.question_count }}</strong><span>Questions</span></div>
+                        <div><strong>{{ quiz.attempt_count }}</strong><span>Attempts</span></div>
+                        <div><strong>{{ quiz.average_score if quiz.average_score is not none else "—" }}{% if quiz.average_score is not none %}%{% endif %}</strong><span>Average</span></div>
+                    </div>
+
+                    <div class="quiz-card-actions">
+                        <a href="{{ url_for('manage_quiz_questions', quiz_id=quiz.id) }}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil-square"></i> Manage
+                        </a>
+                        {% if quiz.question_count > 0 %}
+                            <a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-play-fill"></i> Take Quiz
+                            </a>
+                        {% else %}
+                            <span class="badge text-bg-warning">Add questions first</span>
+                        {% endif %}
+                        <form action="{{ url_for('delete_quiz', quiz_id=quiz.id) }}" method="post" onsubmit="return confirm('Delete this quiz, its questions and its attempts?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Delete quiz">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <i class="bi bi-clipboard-plus"></i>
+        <h5>No Quizzes Yet</h5>
+        <p class="text-secondary">Create your first quiz and start practising.</p>
+        <a href="{{ url_for('create_quiz') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create Your First Quiz
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

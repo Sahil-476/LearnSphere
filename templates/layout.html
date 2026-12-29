@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+        <!-- Apply the saved theme before the page is painted. -->
+        <script>
+            (function () {
+                try {
+                    const savedTheme = localStorage.getItem("learnsphere-theme");
+                    const theme = savedTheme === "dark" ? "dark" : "light";
+                    document.documentElement.setAttribute("data-theme", theme);
+                } catch (error) {
+                    document.documentElement.setAttribute("data-theme", "light");
+                }
+            })();
+        </script>
+
+        <title>LearnSphere | {% block title %}Learn Smarter{% endblock %}</title>
+
+
+        <!-- Bootstrap 5.3.8 -->
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        >
+
+
+        <!-- Bootstrap Icons -->
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        >
+
+
+        <!-- Custom CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/styles.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- Quiz CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/quiz.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- Learning Progress CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/progress.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- Pomodoro Timer CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/timer.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- Light and Dark Theme CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/theme.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- Daily Goals and Notifications CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/study-goals.css') }}"
+            rel="stylesheet"
+        >
+
+
+        <!-- AI Study Assistant CSS -->
+
+        <link
+            href="{{ url_for('static', filename='css/ai-assistant.css') }}"
+            rel="stylesheet"
+        >
+
+    </head>
+
+
+    <body
+        data-user-id="{{ session.get('user_id', '') }}"
+        data-reminder-enabled="{{ 'true' if study_preferences.reminder_enabled else 'false' }}"
+        data-reminder-time="{{ study_preferences.reminder_time }}"
+        data-daily-goal-minutes="{{ study_preferences.daily_goal_minutes }}"
+        data-today-study-minutes="{{ today_study_minutes }}"
+    >
+
+
+        <!-- Navigation -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    LearnSphere<span class="brand-dot">.</span>
+
+                </a>
+
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent"
+                    aria-controls="navbarContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <!-- Global theme switch: available on every page. -->
+                        <li class="nav-item d-flex align-items-center me-lg-2 my-2 my-lg-0">
+                            <button
+                                type="button"
+                                class="theme-nav-toggle"
+                                id="theme-toggle"
+                                aria-label="Theme is light. Switch to dark mode"
+                                title="Switch to dark mode"
+                                aria-pressed="false"
+                            >
+                                <i class="bi bi-moon-stars-fill" id="theme-toggle-icon" aria-hidden="true"></i>
+                                <span id="theme-toggle-label">Dark mode</span>
+                            </button>
+                        </li>
+
+                        {% if session.get("user_id") %}
+
+
+                            <!-- Dashboard -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('index') }}">
+                                    Dashboard
+                                </a>
+
+                            </li>
+
+
+                            <!-- Subjects -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('subjects') }}">
+                                    Subjects
+                                </a>
+
+                            </li>
+
+
+                            <!-- Notes -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('notes') }}">
+                                    Notes
+                                </a>
+
+                            </li>
+
+
+                            <!-- Flashcards -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('flashcards') }}">
+                                    Flashcards
+                                </a>
+
+                            </li>
+
+
+                            <!-- Quizzes -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('quizzes') }}">
+                                    Quizzes
+                                </a>
+
+                            </li>
+
+
+                            <!-- Quiz History -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('quiz_history') }}">
+                                    Quiz History
+                                </a>
+
+                            </li>
+
+
+                            <!-- Study Sessions -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('study_sessions') }}">
+                                    Study Sessions
+                                </a>
+
+                            </li>
+
+
+                            <!-- Learning Progress -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('learning_progress') }}">
+                                    Progress
+                                </a>
+
+                            </li>
+
+
+                            <!-- Daily Study Goals -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('study_goals') }}">
+                                    Goals
+                                </a>
+
+                            </li>
+
+
+                            <!-- Pomodoro Timer -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('pomodoro') }}">
+                                    Pomodoro
+                                </a>
+
+                            </li>
+
+
+                            <!-- AI Study Assistant -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('ai_study_assistant') }}">
+                                    AI Assistant
+                                </a>
+
+                            </li>
+
+
+                            <!-- Log Out -->
+
+                            <li class="nav-item">
+
+                                <form action="{{ url_for('logout') }}" method="post">
+
+                                    <button
+                                        class="nav-link logout-button"
+                                        type="submit"
+                                    >
+                                        Log Out
+                                    </button>
+
+                                </form>
+
+                            </li>
+
+
+                        {% else %}
+
+
+                            <!-- Login -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('login') }}">
+                                    Log In
+                                </a>
+
+                            </li>
+
+
+                            <!-- Register -->
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="{{ url_for('register') }}">
+                                    Register
+                                </a>
+
+                            </li>
+
+
+                        {% endif %}
+
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Flash Messages -->
+
+        <div class="container mt-3">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="alert alert-{{ category }} alert-dismissible fade show"
+                        role="alert"
+                    >
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <!-- Main Content -->
+
+        <main class="container py-5">
+
+            {% block main %}{% endblock %}
+
+        </main>
+
+
+        <!-- Footer -->
+
+        <footer class="text-center py-4">
+
+            <div class="container">
+
+                <p class="mb-1">
+                    &copy; 2026 LearnSphere. All rights reserved.
+                </p>
+
+                <p class="small text-secondary mb-0">
+                    Learn smarter. Remember longer.
+                </p>
+
+            </div>
+
+        </footer>
+
+
+        <!-- Bootstrap JavaScript -->
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        ></script>
+
+
+        <!-- Custom JavaScript -->
+
+        <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+
+        <!-- Light and Dark Theme Toggle -->
+
+        <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+
+        <!-- Browser Notifications and Daily Reminders -->
+
+        <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+
+
+        <!-- Page-specific JavaScript -->
+
+        {% block scripts %}{% endblock %}
+
+
+    </body>
+
+</html>

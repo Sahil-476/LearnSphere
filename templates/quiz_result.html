@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz Result{% endblock %}
+
+{% block main %}
+<div class="quiz-result-container">
+    <div class="quiz-result-header text-center mb-4">
+        <p class="text-primary fw-semibold mb-1">QUIZ COMPLETED</p>
+        <h1 class="fw-bold">{{ attempt.title }}</h1>
+        <p class="text-secondary">Review your answers and explanations below.</p>
+
+        <div class="quiz-score-card mx-auto mt-4">
+            <div class="quiz-score-value">{{ attempt.score }}%</div>
+            <p class="mb-1">Your Score</p>
+            <strong>{{ attempt.correct_answers }} out of {{ attempt.total_questions }} correct</strong>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h4 class="fw-bold mb-0">Answer Review</h4>
+        <a href="{{ url_for('quiz_attempt_result', attempt_id=attempt.id) }}" class="btn btn-sm btn-outline-secondary">Refresh Result</a>
+    </div>
+
+    {% for result in results %}
+        <div class="quiz-review-card mb-3 {% if result.is_correct %}quiz-answer-correct{% else %}quiz-answer-incorrect{% endif %}">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <h6 class="fw-bold">{{ loop.index }}. {{ result.question_text }}</h6>
+                {% if result.is_correct %}
+                    <span class="badge text-bg-success">Correct</span>
+                {% else %}
+                    <span class="badge text-bg-danger">Incorrect</span>
+                {% endif %}
+            </div>
+
+            {% set selected_text = result.option_a if result.selected_option == 'A' else result.option_b if result.selected_option == 'B' else result.option_c if result.selected_option == 'C' else result.option_d if result.selected_option == 'D' else 'Not answered' %}
+            {% set correct_text = result.option_a if result.correct_option == 'A' else result.option_b if result.correct_option == 'B' else result.option_c if result.correct_option == 'C' else result.option_d %}
+
+            <p class="mb-1"><strong>Your answer:</strong> {{ result.selected_option or 'Not answered' }} — {{ selected_text }}</p>
+            <p class="mb-1"><strong>Correct answer:</strong> {{ result.correct_option }} — {{ correct_text }}</p>
+
+            {% if result.explanation %}
+                <div class="quiz-explanation mt-3">
+                    <strong><i class="bi bi-lightbulb"></i> Explanation</strong>
+                    <p class="mb-0 mt-1">{{ result.explanation }}</p>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="{{ url_for('take_quiz', quiz_id=attempt.quiz_id) }}" class="btn btn-primary"><i class="bi bi-arrow-repeat"></i> Try Again</a>
+        <a href="{{ url_for('quizzes') }}" class="btn btn-outline-primary">My Quizzes</a>
+        <a href="{{ url_for('quiz_history') }}" class="btn btn-outline-secondary">Quiz History</a>
+    </div>
+</div>
+{% endblock %}

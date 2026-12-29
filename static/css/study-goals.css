@@ -1,0 +1,183 @@
+/* --------------------------------------------------
+   LEARNSPHERE DAILY GOALS AND REMINDERS
+-------------------------------------------------- */
+
+.goal-stat-card,
+.goal-settings-card,
+.goal-notification-card,
+.goal-today-card,
+.daily-goal-dashboard {
+    padding: 1.5rem;
+    border: 1px solid #e9edf5;
+    border-radius: 1.15rem;
+    background: #ffffff;
+    box-shadow: 0 8px 26px rgba(22, 37, 67, .045);
+}
+
+.goal-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.goal-stat-icon,
+.goal-settings-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: .5rem;
+    border-radius: .85rem;
+    color: #5268f5;
+    background: #eef0ff;
+    font-size: 1.25rem;
+}
+
+.goal-stat-label {
+    color: #758096;
+    font-size: .92rem;
+}
+
+.goal-stat-card strong {
+    color: #17233c;
+    font-size: 1.55rem;
+    font-weight: 750;
+}
+
+.goal-settings-card,
+.goal-notification-card {
+    padding: 1.75rem;
+}
+
+.goal-reminder-panel,
+.goal-notification-note {
+    background: #f5f7fc;
+}
+
+.goal-notification-note {
+    padding: .9rem 1rem;
+    border-radius: .8rem;
+    color: #69758b;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+.goal-today-total {
+    color: #5268f5;
+    font-size: 1.1rem;
+}
+
+.daily-goal-progress {
+    display: block;
+    width: 100%;
+    height: 1rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #e9edf8;
+}
+
+.daily-goal-progress::-webkit-progress-bar {
+    border-radius: 999px;
+    background: #e9edf8;
+}
+
+.daily-goal-progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5268f5, #7185ff);
+}
+
+.daily-goal-progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5268f5, #7185ff);
+}
+
+.daily-goal-dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.daily-goal-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(130px, 1fr));
+    gap: 1rem;
+}
+
+.daily-goal-main-stat,
+.goal-streak-stat {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #e9edf5;
+    border-radius: .9rem;
+    background: #f9faff;
+}
+
+.goal-streak-stat {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.goal-streak-stat .goal-stat-icon {
+    margin-bottom: .2rem;
+}
+
+.goal-streak-stat strong {
+    color: #17233c;
+    font-size: 1.3rem;
+}
+
+html[data-theme="dark"] .goal-stat-card,
+html[data-theme="dark"] .goal-settings-card,
+html[data-theme="dark"] .goal-notification-card,
+html[data-theme="dark"] .goal-today-card,
+html[data-theme="dark"] .daily-goal-dashboard {
+    color: var(--ls-text);
+    background: var(--ls-surface) !important;
+    border-color: var(--ls-border) !important;
+}
+
+html[data-theme="dark"] .goal-stat-card strong,
+html[data-theme="dark"] .goal-streak-stat strong {
+    color: var(--ls-text);
+}
+
+html[data-theme="dark"] .goal-reminder-panel,
+html[data-theme="dark"] .goal-notification-note,
+html[data-theme="dark"] .daily-goal-main-stat,
+html[data-theme="dark"] .goal-streak-stat {
+    color: var(--ls-text);
+    background: var(--ls-surface-muted) !important;
+    border-color: var(--ls-border) !important;
+}
+
+html[data-theme="dark"] .daily-goal-progress,
+html[data-theme="dark"] .daily-goal-progress::-webkit-progress-bar {
+    background: #34415a;
+}
+
+@media (max-width: 767.98px) {
+    .daily-goal-dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .daily-goal-main-stat {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .daily-goal-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-goal-main-stat {
+        grid-column: auto;
+    }
+}

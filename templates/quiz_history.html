@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz History{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <p class="text-primary fw-semibold mb-1">YOUR PERFORMANCE</p>
+        <h1 class="fw-bold mb-1">Quiz History</h1>
+        <p class="text-secondary mb-0">Review your previous quiz attempts.</p>
+    </div>
+    <a href="{{ url_for('quizzes') }}" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> My Quizzes</a>
+</div>
+
+{% if attempts %}
+    <div class="table-responsive quiz-history-table">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Quiz</th>
+                    <th>Score</th>
+                    <th>Correct</th>
+                    <th>Completed</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in attempts %}
+                    <tr>
+                        <td class="fw-semibold">{{ attempt.quiz_title }}</td>
+                        <td><span class="badge {% if attempt.score >= 70 %}text-bg-success{% elif attempt.score >= 40 %}text-bg-warning{% else %}text-bg-danger{% endif %}">{{ attempt.score }}%</span></td>
+                        <td>{{ attempt.correct_answers }} / {{ attempt.total_questions }}</td>
+                        <td>{{ attempt.completed_at or attempt.started_at }}</td>
+                        <td><a href="{{ url_for('quiz_attempt_result', attempt_id=attempt.id) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <i class="bi bi-clock-history"></i>
+        <h5>No Quiz Attempts Yet</h5>
+        <p class="text-secondary">Your completed quizzes will appear here.</p>
+        <a href="{{ url_for('quizzes') }}" class="btn btn-primary">Browse Quizzes</a>
+    </div>
+{% endif %}
+{% endblock %}

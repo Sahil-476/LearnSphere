@@ -1,0 +1,144 @@
+{% extends "layout.html" %}
+
+{% block title %}Daily Goals & Reminders{% endblock %}
+
+{% block main %}
+
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-primary fw-semibold mb-2">STAY CONSISTENT</p>
+        <h1 class="mb-1">Daily Goals & Reminders</h1>
+        <p class="text-secondary mb-0">Set a realistic daily target, build a study streak and get helpful reminders.</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-left me-1"></i> Dashboard
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <section class="goal-stat-card h-100">
+            <span class="goal-stat-icon"><i class="bi bi-bullseye"></i></span>
+            <span class="goal-stat-label">Daily study goal</span>
+            <strong>{{ preferences.daily_goal_minutes }} min</strong>
+        </section>
+    </div>
+    <div class="col-md-4">
+        <section class="goal-stat-card h-100">
+            <span class="goal-stat-icon"><i class="bi bi-fire"></i></span>
+            <span class="goal-stat-label">Current study streak</span>
+            <strong>{{ current_streak }} day{{ 's' if current_streak != 1 else '' }}</strong>
+        </section>
+    </div>
+    <div class="col-md-4">
+        <section class="goal-stat-card h-100">
+            <span class="goal-stat-icon"><i class="bi bi-trophy"></i></span>
+            <span class="goal-stat-label">Longest study streak</span>
+            <strong>{{ longest_streak }} day{{ 's' if longest_streak != 1 else '' }}</strong>
+        </section>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="goal-settings-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="goal-settings-icon"><i class="bi bi-sliders"></i></span>
+                <div>
+                    <h2 class="h4 mb-1">Your study preferences</h2>
+                    <p class="text-secondary mb-0">Choose a daily target and reminder time.</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('study_goals') }}" method="post">
+                <div class="mb-4">
+                    <label for="daily_goal_minutes" class="form-label fw-semibold">Daily study goal (minutes)</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="daily_goal_minutes"
+                        name="daily_goal_minutes"
+                        min="15"
+                        max="720"
+                        step="15"
+                        value="{{ preferences.daily_goal_minutes }}"
+                        required
+                    >
+                    <div class="form-text">Choose between 15 minutes and 12 hours. You can change this at any time.</div>
+                </div>
+
+                <div class="goal-reminder-panel p-3 rounded-3 mb-3">
+                    <div class="form-check form-switch mb-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            role="switch"
+                            id="reminder_enabled"
+                            name="reminder_enabled"
+                            {% if preferences.reminder_enabled %}checked{% endif %}
+                        >
+                        <label class="form-check-label fw-semibold" for="reminder_enabled">Enable daily study reminder</label>
+                    </div>
+
+                    <label for="reminder_time" class="form-label fw-semibold">Reminder time</label>
+                    <input
+                        type="time"
+                        class="form-control"
+                        id="reminder_time"
+                        name="reminder_time"
+                        value="{{ preferences.reminder_time }}"
+                        required
+                    >
+                    <p class="small text-secondary mt-2 mb-0">The reminder uses your device's local time and is checked while LearnSphere is open in a browser tab.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check2-circle me-1"></i> Save Preferences
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="goal-notification-card h-100">
+            <span class="goal-settings-icon mb-3"><i class="bi bi-bell"></i></span>
+            <h2 class="h4">Browser notifications</h2>
+            <p class="text-secondary">Allow LearnSphere to show daily reminders, goal-achievement messages and Pomodoro completion notifications.</p>
+
+            <button type="button" class="btn btn-outline-primary" id="enable-browser-notifications">
+                <i class="bi bi-bell-fill me-1"></i> Enable Browser Notifications
+            </button>
+            <p class="small text-secondary mt-3 mb-0" id="notification-permission-status" role="status" aria-live="polite">
+                Browser permission has not been checked yet.
+            </p>
+
+            <div class="goal-notification-note mt-4">
+                <i class="bi bi-info-circle me-1"></i>
+                Browser notifications require permission. Daily reminders are not background push notifications: keep LearnSphere open in a browser tab around your selected reminder time.
+            </div>
+        </section>
+    </div>
+</div>
+
+<section class="goal-today-card mt-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h2 class="h4 mb-1">Today's progress</h2>
+            <p class="text-secondary mb-0">Every completed study session contributes to this total.</p>
+        </div>
+        <strong class="goal-today-total">{{ today_study_minutes }} / {{ preferences.daily_goal_minutes }} min</strong>
+    </div>
+
+    <progress class="daily-goal-progress" max="100" value="{{ today_goal_percentage }}" aria-label="Today's study goal progress">{{ today_goal_percentage }}%</progress>
+
+    <div class="d-flex flex-wrap justify-content-between gap-2 mt-2">
+        <span class="small text-secondary">{{ today_goal_percentage }}% completed</span>
+        {% if today_goal_percentage >= 100 %}
+            <span class="badge text-bg-success">Daily goal achieved!</span>
+        {% else %}
+            <span class="small text-secondary">{{ preferences.daily_goal_minutes - today_study_minutes }} minutes to go</span>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,240 @@
+/* --------------------------------------------------
+   POMODORO FOCUS TIMER
+-------------------------------------------------- */
+
+.pomodoro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.pomodoro-main-card,
+.pomodoro-settings-card {
+    background: #ffffff;
+    border: 1px solid rgba(35, 52, 90, 0.05);
+    border-radius: 22px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: 0 10px 30px rgba(22, 35, 69, 0.045);
+}
+
+.pomodoro-main-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 590px;
+}
+
+.timer-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.35rem;
+    background: #f2f4fb;
+    border-radius: 999px;
+}
+
+.timer-mode-button {
+    border: 0;
+    background: transparent;
+    color: #64708a;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.timer-mode-button:hover {
+    color: #263a75;
+}
+
+.timer-mode-button.active {
+    color: #ffffff;
+    background: #5268f5;
+    box-shadow: 0 4px 12px rgba(82, 104, 245, 0.2);
+}
+
+.timer-ring {
+    --progress-angle: 360deg;
+    width: min(66vw, 340px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    margin: 2rem auto 1.5rem;
+    border-radius: 50%;
+    background: conic-gradient(
+        #5268f5 0deg var(--progress-angle),
+        #edf0fb var(--progress-angle) 360deg
+    );
+    padding: 12px;
+    transition: background 0.2s linear;
+}
+
+.timer-ring-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.timer-mode-label {
+    color: #5268f5;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.timer-display {
+    color: #18233d;
+    font-size: clamp(3.5rem, 9vw, 5.4rem);
+    font-weight: 750;
+    letter-spacing: -0.07em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-subtitle {
+    color: #778198;
+    font-size: 0.9rem;
+}
+
+.timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.timer-controls .btn {
+    min-width: 112px;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-weight: 650;
+}
+
+.timer-start-button {
+    min-width: 145px !important;
+}
+
+.timer-status {
+    min-height: 1.5rem;
+    color: #68758d;
+    font-size: 0.92rem;
+}
+
+.timer-status.status-success {
+    color: #16834d;
+    font-weight: 600;
+}
+
+.timer-status.status-error {
+    color: #bd3434;
+    font-weight: 600;
+}
+
+.timer-session-counter {
+    color: #69758d;
+    background: #f5f6fc;
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+}
+
+.timer-session-counter i {
+    color: #5268f5;
+}
+
+.timer-settings-icon {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    color: #5268f5;
+    background: #eef0ff;
+    border-radius: 12px;
+    font-size: 1.1rem;
+}
+
+.pomodoro-settings-card .form-control,
+.pomodoro-settings-card .form-select {
+    min-height: 46px;
+    border-color: #e3e7f0;
+    border-radius: 10px;
+}
+
+.pomodoro-rules {
+    background: #f7f8fc;
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.pomodoro-rule-row {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    color: #66728a;
+    font-size: 0.88rem;
+}
+
+.pomodoro-rule-row + .pomodoro-rule-row {
+    border-top: 1px solid #e9ecf4;
+}
+
+.pomodoro-rule-row strong {
+    color: #26344f;
+    white-space: nowrap;
+}
+
+.pomodoro-rule-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.focus-dot {
+    background: #5268f5;
+}
+
+.short-dot {
+    background: #20a779;
+}
+
+.long-dot {
+    background: #e4a13b;
+}
+
+.pomodoro-note {
+    color: #778198;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 767.98px) {
+    .pomodoro-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pomodoro-main-card {
+        min-height: auto;
+    }
+
+    .timer-ring {
+        width: min(76vw, 300px);
+        margin-top: 1.5rem;
+    }
+
+    .timer-mode-button {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.82rem;
+    }
+}

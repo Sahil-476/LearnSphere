@@ -1,0 +1,412 @@
+{% extends "layout.html" %}
+
+{% block title %}AI Study Assistant{% endblock %}
+
+{% block main %}
+
+<!-- PAGE HEADER -->
+<div class="ai-page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-primary fw-semibold mb-2">YOUR INTELLIGENT STUDY COMPANION</p>
+        <h1 class="mb-1">AI Study Assistant</h1>
+        <p class="text-secondary mb-0">
+            Understand concepts, revise your notes and create study material.
+        </p>
+    </div>
+
+    <span class="ai-model-chip">
+        <i class="bi bi-stars me-1"></i> LearnSphere AI
+    </span>
+</div>
+
+
+<!-- PRIVACY NOTICE -->
+<div class="ai-privacy-note mb-4">
+    <i class="bi bi-shield-lock me-2"></i>
+    <strong>Note privacy:</strong>
+    When you use a saved note as context or generate study material from it,
+    its text is securely sent to Groq for processing.
+    Avoid submitting confidential or sensitive information.
+</div>
+
+
+<!-- MAIN AI ASSISTANT INTERFACE -->
+<div class="row g-4">
+
+    <!-- AI CHAT SECTION -->
+    <div class="col-lg-7">
+        <section class="ai-panel ai-chat-panel h-100">
+
+            <div class="ai-panel-heading">
+                <div class="ai-panel-icon">
+                    <i class="bi bi-chat-dots-fill"></i>
+                </div>
+
+                <div>
+                    <h2 class="h4 mb-1">Ask LearnSphere AI</h2>
+                    <p class="text-secondary small mb-0">
+                        Ask for explanations, examples or help understanding a concept.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- OPTIONAL NOTE CONTEXT -->
+            <div class="mb-3">
+                <label for="ai-chat-note" class="form-label fw-semibold">
+                    Use a saved note as context (optional)
+                </label>
+
+                <select class="form-select" id="ai-chat-note">
+                    <option value="">General question — no note selected</option>
+
+                    {% for note in user_notes %}
+                        <option value="{{ note.id }}">
+                            {{ note.title }} — {{ note.subject_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <!-- CHAT WINDOW -->
+            <div class="ai-chat-window" id="ai-chat-window" aria-live="polite">
+                <div class="ai-message ai-message-assistant">
+
+                    <div class="ai-message-avatar">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <div class="ai-message-content">
+                        <strong>LearnSphere AI</strong>
+
+                        <p class="mb-0">
+                            Hi! Ask me to explain a topic, walk through a problem
+                            or help you revise. Select one of your notes above
+                            when you want me to use it as study context.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <form id="ai-chat-form" class="ai-chat-form">
+
+                <label for="ai-chat-input" class="form-label fw-semibold">
+                    Your question
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="ai-chat-input"
+                    rows="3"
+                    maxlength="3000"
+                    placeholder="For example: Explain stack operations with a simple C example..."
+                    required
+                ></textarea>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+
+                    <span class="small text-secondary">
+                        Up to 3,000 characters per message.
+                    </span>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="ai-chat-send"
+                    >
+                        <i class="bi bi-send-fill me-1"></i>
+                        Send question
+                    </button>
+
+                </div>
+            </form>
+
+
+            <!-- CHAT ACTIONS -->
+            <div class="ai-chat-actions mt-2">
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    id="ai-chat-clear"
+                >
+                    <i class="bi bi-trash3 me-1"></i>
+                    Clear conversation
+                </button>
+            </div>
+
+        </section>
+    </div>
+
+
+
+    <!-- AI STUDY TOOLS SECTION -->
+    <div class="col-lg-5">
+        <section class="ai-panel ai-tools-panel h-100">
+
+            <div class="ai-panel-heading">
+                <div class="ai-panel-icon">
+                    <i class="bi bi-magic"></i>
+                </div>
+
+                <div>
+                    <h2 class="h4 mb-1">Create from your notes</h2>
+                    <p class="text-secondary small mb-0">
+                        Turn a saved note into useful revision material.
+                    </p>
+                </div>
+            </div>
+
+
+            {% if not user_notes %}
+
+                <!-- EMPTY NOTES STATE -->
+                <div class="ai-empty-notes">
+
+                    <i class="bi bi-journal-plus"></i>
+
+                    <h3 class="h5 mt-2">
+                        No saved notes yet
+                    </h3>
+
+                    <p class="text-secondary">
+                        Create a note first, then return here to summarize it
+                        or generate flashcards and a quiz.
+                    </p>
+
+                    <a
+                        href="{{ url_for('add_note') }}"
+                        class="btn btn-outline-primary"
+                    >
+                        Create a note
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <!-- NOTE SELECTION -->
+                <div class="mb-3">
+
+                    <label for="ai-tool-note" class="form-label fw-semibold">
+                        Select a note
+                    </label>
+
+                    <select class="form-select" id="ai-tool-note">
+
+                        <option value="">
+                            Choose a saved note
+                        </option>
+
+                        {% for note in user_notes %}
+                            <option value="{{ note.id }}">
+                                {{ note.title }} — {{ note.subject_name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- NOTE SUMMARIZATION -->
+                <div class="ai-tool-action">
+
+                    <div>
+                        <h3 class="h6 mb-1">
+                            <i class="bi bi-file-earmark-text me-1"></i>
+                            Summarize note
+                        </h3>
+
+                        <p class="small text-secondary mb-2">
+                            Create a clear summary with key concepts and definitions.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary w-100"
+                        id="ai-summarize-button"
+                    >
+                        Summarize
+                    </button>
+
+                </div>
+
+
+                <!-- FLASHCARD GENERATION -->
+                <div class="ai-tool-action">
+
+                    <div>
+                        <h3 class="h6 mb-1">
+                            <i class="bi bi-layers me-1"></i>
+                            Generate flashcards
+                        </h3>
+
+                        <p class="small text-secondary mb-2">
+                            Create and save question-and-answer cards
+                            to your existing Flashcards section.
+                        </p>
+                    </div>
+
+                    <div class="row g-2">
+
+                        <div class="col-5">
+                            <select
+                                class="form-select"
+                                id="ai-flashcard-count"
+                                aria-label="Number of flashcards"
+                            >
+                                <option value="5">5 cards</option>
+                                <option value="10" selected>10 cards</option>
+                                <option value="15">15 cards</option>
+                            </select>
+                        </div>
+
+                        <div class="col-7">
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary w-100"
+                                id="ai-flashcards-button"
+                            >
+                                Generate cards
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- QUIZ GENERATION -->
+                <div class="ai-tool-action">
+
+                    <div>
+                        <h3 class="h6 mb-1">
+                            <i class="bi bi-clipboard-check me-1"></i>
+                            Generate quiz
+                        </h3>
+
+                        <p class="small text-secondary mb-2">
+                            Create an MCQ quiz and save it to your Quizzes section.
+                        </p>
+                    </div>
+
+                    <div class="row g-2">
+
+                        <div class="col-5">
+                            <select
+                                class="form-select"
+                                id="ai-quiz-count"
+                                aria-label="Number of quiz questions"
+                            >
+                                <option value="3">3 questions</option>
+                                <option value="5" selected>5 questions</option>
+                                <option value="10">10 questions</option>
+                            </select>
+                        </div>
+
+                        <div class="col-7">
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary w-100"
+                                id="ai-quiz-button"
+                            >
+                                Generate quiz
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            {% endif %}
+
+        </section>
+    </div>
+
+</div>
+
+
+
+<!-- AI RESULT PANEL -->
+<section
+    class="ai-result-panel mt-4 d-none"
+    id="ai-result-panel"
+>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+        <h2 class="h5 mb-0" id="ai-result-title">
+            AI result
+        </h2>
+
+        <button
+            type="button"
+            class="btn btn-sm btn-outline-secondary"
+            id="ai-result-copy"
+        >
+            <i class="bi bi-clipboard me-1"></i>
+            Copy result
+        </button>
+
+    </div>
+
+    <div
+        id="ai-result-content"
+        class="ai-result-content"
+    ></div>
+
+</section>
+
+
+
+<!-- AI LOADING OVERLAY -->
+<div
+    class="ai-loading-overlay d-none"
+    id="ai-loading"
+    role="status"
+    aria-live="polite"
+>
+
+    <div class="ai-loading-card">
+
+        <span
+            class="spinner-border text-primary"
+            aria-hidden="true"
+        ></span>
+
+        <strong id="ai-loading-text">
+            LearnSphere AI is thinking...
+        </strong>
+
+        <span class="small text-secondary">
+            This can take a little while.
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- AI BACKEND ENDPOINTS -->
+<div
+    class="d-none"
+    id="ai-endpoints"
+    data-chat-url="{{ url_for('ai_study_chat') }}"
+    data-summarize-url="{{ url_for('ai_summarize_note') }}"
+    data-flashcards-url="{{ url_for('ai_generate_flashcards') }}"
+    data-quiz-url="{{ url_for('ai_generate_quiz') }}"
+></div>
+
+{% endblock %}
+
+
+
+<!-- JAVASCRIPT -->
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/ai-assistant.js') }}"></script>
+
+{% endblock %}

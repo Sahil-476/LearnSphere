@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Manage Questions{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <p class="text-primary fw-semibold mb-1">QUIZ BUILDER</p>
+        <h1 class="fw-bold mb-1">{{ quiz.title }}</h1>
+        <p class="text-secondary mb-0">Add questions and choose the correct answer.</p>
+    </div>
+    <a href="{{ url_for('quizzes') }}" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> My Quizzes</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="quiz-form-card">
+            <h4 class="fw-bold mb-3">Add a Question</h4>
+            <form action="{{ url_for('manage_quiz_questions', quiz_id=quiz.id) }}" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="question_text">Question</label>
+                    <textarea class="form-control" id="question_text" name="question_text" rows="3" maxlength="1000" required placeholder="Enter your question"></textarea>
+                </div>
+
+                {% for letter in ['a', 'b', 'c', 'd'] %}
+                    <div class="mb-3">
+                        <label class="form-label" for="option_{{ letter }}">Option {{ letter | upper }}</label>
+                        <input class="form-control" id="option_{{ letter }}" name="option_{{ letter }}" type="text" maxlength="500" required>
+                    </div>
+                {% endfor %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="correct_option">Correct Option</label>
+                    <select class="form-select" id="correct_option" name="correct_option" required>
+                        <option value="" disabled selected>Select the correct option</option>
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="explanation">Explanation (optional)</label>
+                    <textarea class="form-control" id="explanation" name="explanation" rows="3" maxlength="2000" placeholder="Explain why the correct answer is right"></textarea>
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit"><i class="bi bi-plus-circle"></i> Add Question</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Questions</h4>
+            <span class="badge text-bg-primary">{{ questions | length }} Questions</span>
+        </div>
+
+        {% if questions %}
+            {% for question in questions %}
+                <div class="quiz-question-card mb-3">
+                    <div class="d-flex justify-content-between gap-3">
+                        <h6 class="fw-bold">{{ loop.index }}. {{ question.question_text }}</h6>
+                        <form action="{{ url_for('delete_quiz_question', quiz_id=quiz.id, question_id=question.id) }}" method="post" onsubmit="return confirm('Delete this question?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete question"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                    <ol type="A" class="quiz-option-preview">
+                        <li>{{ question.option_a }}</li>
+                        <li>{{ question.option_b }}</li>
+                        <li>{{ question.option_c }}</li>
+                        <li>{{ question.option_d }}</li>
+                    </ol>
+                    <p class="mb-1"><span class="badge text-bg-success">Correct: {{ question.correct_option }}</span></p>
+                    {% if question.explanation %}<p class="text-secondary small mb-0">{{ question.explanation }}</p>{% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-patch-question"></i>
+                <h5>No Questions Added</h5>
+                <p class="text-secondary">Use the form to add the first question.</p>
+            </div>
+        {% endif %}
+
+        {% if questions %}
+            <a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}" class="btn btn-success mt-2"><i class="bi bi-play-fill"></i> Preview / Take Quiz</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

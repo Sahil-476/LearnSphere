@@ -1,0 +1,25 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Flask runtime files
+instance/
+flask_session/
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db

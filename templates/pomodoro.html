@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}Pomodoro Focus Timer{% endblock %}
+
+{% block main %}
+
+<div class="timer-page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-primary fw-semibold mb-2">FOCUS WITH PURPOSE</p>
+        <h1 class="mb-1">Pomodoro Focus Timer</h1>
+        <p class="text-secondary mb-0">Work in focused intervals, take meaningful breaks, and keep your learning consistent.</p>
+    </div>
+    <a href="{{ url_for('study_sessions') }}" class="btn btn-outline-primary">
+        <i class="bi bi-clock-history me-1"></i> Study History
+    </a>
+</div>
+
+<div
+    class="pomodoro-layout"
+    id="pomodoro-app"
+    data-complete-url="{{ url_for('pomodoro_complete') }}"
+    data-completed-focus-sessions="{{ completed_focus_sessions }}"
+>
+    <section class="pomodoro-main-card">
+        <div class="timer-mode-tabs" role="group" aria-label="Timer mode">
+            <button type="button" class="timer-mode-button active" data-mode="focus" aria-pressed="true">Focus</button>
+            <button type="button" class="timer-mode-button" data-mode="short-break" aria-pressed="false">Short Break</button>
+            <button type="button" class="timer-mode-button" data-mode="long-break" aria-pressed="false">Long Break</button>
+        </div>
+
+        <div class="timer-ring" id="timer-ring" role="timer" aria-live="off">
+            <div class="timer-ring-inner">
+                <span class="timer-mode-label" id="timer-mode-label">FOCUS TIME</span>
+                <span class="timer-display" id="timer-display">25:00</span>
+                <span class="timer-subtitle" id="timer-subtitle">Stay focused on one task.</span>
+            </div>
+        </div>
+
+        <div class="timer-controls">
+            <button type="button" class="btn btn-primary timer-start-button" id="timer-start">
+                <i class="bi bi-play-fill me-1"></i> Start
+            </button>
+            <button type="button" class="btn btn-outline-primary" id="timer-pause" disabled>
+                <i class="bi bi-pause-fill me-1"></i> Pause
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="timer-reset">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+            </button>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-outline-danger mt-3 d-none" id="timer-retry-save">
+            <i class="bi bi-arrow-repeat me-1"></i> Retry saving completed session
+        </button>
+
+        <p class="timer-status mt-3 mb-0" id="timer-status" role="status" aria-live="polite">
+            Ready when you are. Select a task and press Start.
+        </p>
+
+        <div class="timer-session-counter mt-4">
+            <i class="bi bi-check2-circle me-1"></i>
+            <span><strong id="focus-count">{{ completed_focus_sessions }}</strong> focus sessions completed</span>
+        </div>
+    </section>
+
+    <aside class="pomodoro-settings-card">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="timer-settings-icon"><i class="bi bi-sliders"></i></span>
+            <div>
+                <h2 class="h5 mb-0">Your focus session</h2>
+                <p class="small text-secondary mb-0">Choose what you want to work on.</p>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="timer-topic" class="form-label fw-semibold">What are you studying?</label>
+            <input
+                type="text"
+                class="form-control"
+                id="timer-topic"
+                maxlength="120"
+                placeholder="e.g. Stack Data Structure"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label for="timer-subject" class="form-label fw-semibold">Subject</label>
+            <select class="form-select" id="timer-subject">
+                <option value="">General Study</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label for="focus-duration" class="form-label fw-semibold">Focus duration</label>
+            <select class="form-select" id="focus-duration">
+                <option value="15">15 minutes</option>
+                <option value="25" selected>25 minutes (Recommended)</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="50">50 minutes</option>
+            </select>
+            <div class="form-text">Breaks are 5 minutes and 15 minutes.</div>
+        </div>
+
+        <div class="pomodoro-rules">
+            <h3 class="h6 fw-bold mb-3">How it works</h3>
+            <div class="pomodoro-rule-row">
+                <span class="pomodoro-rule-dot focus-dot"></span>
+                <span>Focus</span>
+                <strong>25 min</strong>
+            </div>
+            <div class="pomodoro-rule-row">
+                <span class="pomodoro-rule-dot short-dot"></span>
+                <span>Short break</span>
+                <strong>5 min</strong>
+            </div>
+            <div class="pomodoro-rule-row">
+                <span class="pomodoro-rule-dot long-dot"></span>
+                <span>Long break (after 4 focus sessions)</span>
+                <strong>15 min</strong>
+            </div>
+        </div>
+
+        <div class="pomodoro-note mt-3">
+            <i class="bi bi-info-circle me-1"></i>
+            Only completed focus intervals are added to your study history. Breaks are not counted as study time.
+        </div>
+    </aside>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

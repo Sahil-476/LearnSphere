@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block main %}
+<div class="quiz-take-container">
+    <div class="mb-4">
+        <p class="text-primary fw-semibold mb-1">QUIZ IN PROGRESS</p>
+        <h1 class="fw-bold">{{ quiz.title }}</h1>
+        <p class="text-secondary">{{ quiz.description or "Answer all questions and submit when you're ready." }}</p>
+    </div>
+
+    <form action="{{ url_for('take_quiz', quiz_id=quiz.id) }}" method="post">
+        {% for question in questions %}
+            <section class="quiz-take-card mb-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <h5 class="fw-bold mb-0">Question {{ loop.index }}</h5>
+                    <span class="badge text-bg-light">{{ loop.index }} / {{ questions | length }}</span>
+                </div>
+                <p class="quiz-prompt">{{ question.question_text }}</p>
+
+                <div class="quiz-answer-options">
+                    {% for letter, option in [('A', question.option_a), ('B', question.option_b), ('C', question.option_c), ('D', question.option_d)] %}
+                        <label class="quiz-option" for="question_{{ question.id }}_{{ letter }}">
+                            <input
+                                class="form-check-input"
+                                id="question_{{ question.id }}_{{ letter }}"
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ letter }}"
+                                required
+                            >
+                            <span class="option-letter">{{ letter }}</span>
+                            <span>{{ option }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-check2-circle"></i> Submit Answers</button>
+            <a href="{{ url_for('quizzes') }}" class="btn btn-outline-secondary btn-lg">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

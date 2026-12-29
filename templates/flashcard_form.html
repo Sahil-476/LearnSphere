@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ "Edit Flashcard" if flashcard else "Create Flashcard" }}
+{% endblock %}
+
+{% block main %}
+
+<div class="flashcard-editor">
+
+    <div class="mb-4">
+
+        <p class="text-primary fw-semibold mb-1">
+            ACTIVE RECALL
+        </p>
+
+        <h1 class="fw-bold">
+            {{ "Edit Flashcard" if flashcard else "Create a Flashcard" }}
+        </h1>
+
+        <p class="text-secondary">
+            Write a question and its corresponding answer.
+        </p>
+
+    </div>
+
+
+    <div class="flashcard-form-card">
+
+        {% if flashcard %}
+
+            <form
+                action="{{ url_for('edit_flashcard', flashcard_id=flashcard.id) }}"
+                method="post"
+            >
+
+        {% else %}
+
+            <form action="{{ url_for('add_flashcard') }}" method="post">
+
+        {% endif %}
+
+
+            <!-- Subject -->
+
+            <div class="mb-3">
+
+                <label for="subject_id" class="form-label fw-semibold">
+                    Subject
+                </label>
+
+                <select
+                    class="form-select"
+                    id="subject_id"
+                    name="subject_id"
+                >
+
+                    <option value="">No Subject</option>
+
+                    {% for subject in subjects %}
+
+                        <option
+                            value="{{ subject.id }}"
+                            {% if flashcard and flashcard.subject_id == subject.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ subject.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Question -->
+
+            <div class="mb-3">
+
+                <label for="front" class="form-label fw-semibold">
+                    Question / Front Side
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="front"
+                    name="front"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Enter a question or concept..."
+                    required
+                >{{ flashcard.front if flashcard else '' }}</textarea>
+
+            </div>
+
+
+            <!-- Answer -->
+
+            <div class="mb-4">
+
+                <label for="back" class="form-label fw-semibold">
+                    Answer / Back Side
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="back"
+                    name="back"
+                    rows="5"
+                    maxlength="500"
+                    placeholder="Enter the answer or explanation..."
+                    required
+                >{{ flashcard.back if flashcard else '' }}</textarea>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button class="btn btn-primary" type="submit">
+
+                    {% if flashcard %}
+
+                        <i class="bi bi-save"></i>
+                        Save Changes
+
+                    {% else %}
+
+                        <i class="bi bi-plus-circle"></i>
+                        Create Flashcard
+
+                    {% endif %}
+
+                </button>
+
+                <a
+                    href="{{ url_for('flashcards') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

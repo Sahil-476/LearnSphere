@@ -1,0 +1,480 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+
+<!-- Dashboard Welcome Section -->
+
+<div class="dashboard-header">
+
+    <div>
+
+        <p class="text-primary fw-semibold mb-2">
+            YOUR LEARNING SPACE
+        </p>
+
+        <h1>
+            Welcome, {{ username }}!
+        </h1>
+
+        <p class="text-secondary">
+            Ready to learn something new today?
+        </p>
+
+    </div>
+
+    <div class="dashboard-icon">
+        <i class="bi bi-mortarboard-fill"></i>
+    </div>
+
+</div>
+
+
+<!-- Dashboard Features -->
+
+<div class="row g-4 mt-3">
+
+    <!-- Subjects -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('subjects') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-book"></i>
+
+                <h5>My Subjects</h5>
+
+                <p>
+                    Organize your learning materials by subject.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ subject_count }} Subject{{ 's' if subject_count != 1 else '' }}
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Notes -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('notes') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-journal-text"></i>
+
+                <h5>My Notes</h5>
+
+                <p>
+                    Create, organize and manage your study notes.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ note_count }} Note{{ 's' if note_count != 1 else '' }}
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Flashcards -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('flashcards') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-layers"></i>
+
+                <h5>Flashcards</h5>
+
+                <p>
+                    Remember important concepts through active revision.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ flashcard_count }} Flashcard{{ 's' if flashcard_count != 1 else '' }}
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Quizzes -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('quizzes') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-clipboard-check"></i>
+
+                <h5>Quizzes</h5>
+
+                <p>
+                    Test your knowledge and improve your skills.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ quiz_count }} Quiz{{ 'zes' if quiz_count != 1 else '' }}
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Learning Progress -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('learning_progress') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                <h5>Learning Progress</h5>
+
+                <p>
+                    Track your study time and quiz performance.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ study_session_count }} Session{{ 's' if study_session_count != 1 else '' }}
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Study Sessions -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('study_sessions') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-stopwatch"></i>
+
+                <h5>Study Sessions</h5>
+
+                <p>
+                    Record focused study time and organize your sessions.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    {{ total_study_minutes // 60 }}h {{ total_study_minutes % 60 }}m logged
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- Pomodoro Focus Timer -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('pomodoro') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-stopwatch-fill"></i>
+
+                <h5>Pomodoro Timer</h5>
+
+                <p>
+                    Build focus with timed study intervals and refreshing breaks.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    Start focusing
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- AI Study Assistant -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <a href="{{ url_for('ai_study_assistant') }}" class="feature-link">
+
+            <div class="feature-card">
+
+                <i class="bi bi-robot"></i>
+
+                <h5>AI Study Assistant</h5>
+
+                <p>
+                    Ask questions, summarize notes and generate revision material.
+                </p>
+
+                <span class="badge text-bg-primary">
+                    Explore AI tools
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Daily Goal and Study Streak -->
+
+<div class="daily-goal-dashboard mt-5">
+
+    <div class="daily-goal-dashboard-header">
+        <div>
+            <p class="text-primary fw-semibold mb-2">YOUR DAILY TARGET</p>
+            <h3 class="mb-1">Build a Consistent Study Habit</h3>
+            <p class="text-secondary mb-0">Small, focused sessions add up over time.</p>
+        </div>
+
+        <a href="{{ url_for('study_goals') }}" class="btn btn-outline-primary">
+            <i class="bi bi-sliders me-1"></i> Manage Goals
+        </a>
+    </div>
+
+    <div class="daily-goal-dashboard-grid mt-4">
+        <div class="daily-goal-main-stat">
+            <div class="d-flex justify-content-between align-items-center gap-3">
+                <span class="goal-stat-label">Today's study time</span>
+                <strong>{{ today_study_minutes }} / {{ study_preferences.daily_goal_minutes }} min</strong>
+            </div>
+            <progress class="daily-goal-progress mt-3" max="100" value="{{ today_goal_percentage }}" aria-label="Daily study goal progress">{{ today_goal_percentage }}%</progress>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="small text-secondary">{{ today_goal_percentage }}% of your daily goal</span>
+                {% if today_goal_percentage >= 100 %}
+                    <span class="badge text-bg-success">Goal completed</span>
+                {% else %}
+                    <span class="small text-secondary">{{ study_preferences.daily_goal_minutes - today_study_minutes if study_preferences.daily_goal_minutes > today_study_minutes else 0 }} min remaining</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="goal-streak-stat">
+            <span class="goal-stat-icon"><i class="bi bi-fire"></i></span>
+            <span class="goal-stat-label">Current streak</span>
+            <strong>{{ current_streak }} day{{ 's' if current_streak != 1 else '' }}</strong>
+        </div>
+
+        <div class="goal-streak-stat">
+            <span class="goal-stat-icon"><i class="bi bi-trophy"></i></span>
+            <span class="goal-stat-label">Longest streak</span>
+            <strong>{{ longest_streak }} day{{ 's' if longest_streak != 1 else '' }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Learning Journey Section -->
+
+<div class="welcome-card mt-5">
+
+    <h3>Start Your Learning Journey</h3>
+
+    <p>
+        LearnSphere brings your study materials, revision tools,
+        quizzes and learning progress together in one place.
+    </p>
+
+
+    <div class="row g-3 mt-3">
+
+        <!-- Subject Statistics -->
+
+        <div class="col-md-3">
+
+            <div class="p-3 rounded bg-light h-100">
+
+                <h5 class="text-primary">
+
+                    <i class="bi bi-book"></i>
+                    Your Subjects
+
+                </h5>
+
+                <h3 class="fw-bold">
+                    {{ subject_count }}
+                </h3>
+
+                <p class="text-secondary mb-0">
+
+                    Subject{{ 's' if subject_count != 1 else '' }}
+                    added to your account.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Notes Statistics -->
+
+        <div class="col-md-3">
+
+            <div class="p-3 rounded bg-light h-100">
+
+                <h5 class="text-primary">
+
+                    <i class="bi bi-journal-text"></i>
+                    Your Notes
+
+                </h5>
+
+                <h3 class="fw-bold">
+                    {{ note_count }}
+                </h3>
+
+                <p class="text-secondary mb-0">
+
+                    Study note{{ 's' if note_count != 1 else '' }}
+                    saved in your account.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Flashcard Statistics -->
+
+        <div class="col-md-3">
+
+            <div class="p-3 rounded bg-light h-100">
+
+                <h5 class="text-primary">
+
+                    <i class="bi bi-layers"></i>
+                    Your Flashcards
+
+                </h5>
+
+                <h3 class="fw-bold">
+                    {{ flashcard_count }}
+                </h3>
+
+                <p class="text-secondary mb-0">
+
+                    Flashcard{{ 's' if flashcard_count != 1 else '' }}
+                    available for revision.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quiz Statistics -->
+
+        <div class="col-md-3">
+
+            <div class="p-3 rounded bg-light h-100">
+
+                <h5 class="text-primary">
+
+                    <i class="bi bi-clipboard-check"></i>
+                    Your Quizzes
+
+                </h5>
+
+                <h3 class="fw-bold">
+                    {{ quiz_count }}
+                </h3>
+
+                <p class="text-secondary mb-0">
+
+                    Quiz{{ 'zes' if quiz_count != 1 else '' }}
+                    created in your account.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Study Progress Overview -->
+
+    <div class="progress-overview mt-4">
+
+        <div>
+
+            <span class="progress-overview-label">
+                Study time this week
+            </span>
+
+            <strong>
+                {{ weekly_study_minutes // 60 }}h {{ weekly_study_minutes % 60 }}m
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span class="progress-overview-label">
+                Total study sessions
+            </span>
+
+            <strong>
+                {{ study_session_count }}
+            </strong>
+
+        </div>
+
+
+        <a href="{{ url_for('add_study_session') }}" class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-1"></i>
+            Log Study Time
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
